@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmafolio | B.Pharm Student Portfolio</title>
+  <meta name="description" content="Pharmafolio: the academic portfolio of a first-year B.Pharm student.">
+  <meta name="theme-color" content="#080b1f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='10' y='2' width='12' height='28' rx='6' fill='%235b7cfa'/%3E%3Cpath d='M10 16V8a6 6 0 0 1 12 0v8z' fill='%238b5cf6'/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Apply the saved theme before the page paints (prevents a flash) -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('pharmafolio-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lab-bg" id="labBg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-header" id="header">
+    <nav class="nav glass" aria-label="Main">
+      <a href="#home" class="brand"><span class="brand-pill" aria-hidden="true"></span>Pharmafolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Awards</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hello">Hello, I'm <strong data-name>Your Name</strong></p>
+          <h1>Learning the science behind every medicine.</h1>
+          <p class="rotator">Currently exploring <span id="rotator">pharmacognosy</span></p>
+          <p class="lead">I'm a first-year B.Pharm student. This is where I record what I study, what I try in the lab and how I'm growing as a future pharmacy professional.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#journey">See my journey</a>
+            <a class="btn ghost" href="#contact">Contact me</a>
+          </div>
+        </div>
+
+        <div class="photo-stage">
+          <figure class="photo photo-hero tilt">
+            <img src="images/portrait-hero.jpg" width="662" height="1040" alt="Student holding a conical flask of purple solution in the lab">
+          </figure>
+          <button class="capsule" id="capsule" type="button" aria-expanded="false" aria-controls="capsuleInfo" aria-label="Open the capsule">
+            <span class="half top"></span>
+            <span class="granules" id="granules" aria-hidden="true"></span>
+            <span class="half bottom"></span>
+          </button>
+          <p class="capsule-info" id="capsuleInfo" aria-live="polite">Tap the capsule</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <h2>About me</h2>
+          <p>I chose pharmacy because <span class="ph">[write your own reason: a person, a subject or a moment that drew you to medicines]</span>.</p>
+          <p>Right now I'm building my foundation in the sciences and in careful lab habits. Over the next four years I want to <span class="ph">[your main goal]</span>.</p>
+          <p>Outside class, I enjoy <span class="ph">[hobbies, volunteering or clubs]</span>.</p>
+        </div>
+        <div class="about-side">
+        <figure class="photo photo-about tilt reveal">
+          <img src="images/portrait-about.jpg" width="560" height="720" loading="lazy" alt="Student smiling in the laboratory">
+        </figure>
+        <!-- Profile card styled like a dispensing label -->
+        <div class="rx-label reveal" aria-label="Profile summary">
+          <div class="rx-head"><span class="rx-mark" aria-hidden="true">℞</span><span>Student profile</span></div>
+          <dl>
+            <div><dt>Name</dt><dd data-name>Your Name</dd></div>
+            <div><dt>Course</dt><dd>Bachelor of Pharmacy</dd></div>
+            <div><dt>Year</dt><dd>First year</dd></div>
+            <div><dt>College</dt><dd class="ph">[College name]</dd></div>
+            <div><dt>City</dt><dd class="ph">[City]</dd></div>
+            <div><dt>Languages</dt><dd class="ph">[Languages you speak]</dd></div>
+          </dl>
+          <p class="rx-foot">Directions: stay curious, repeat daily.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. EDUCATION ===================== -->
+    <section class="section" id="education">
+      <div class="wrap">
+        <h2 class="reveal">Education</h2>
+        <div class="edu-list">
+          <article class="card edu reveal">
+            <p class="when"><span class="ph">[Start year]</span> to <span class="ph">[Expected year]</span></p>
+            <div>
+              <h3>Bachelor of Pharmacy (B.Pharm)</h3>
+              <p><span class="ph">[College name]</span>, <span class="ph">[University name]</span></p>
+              <p class="muted">Four years, eight semesters. Currently in the first year.</p>
+            </div>
+          </article>
+          <article class="card edu reveal">
+            <p class="when"><span class="ph">[Passing year]</span></p>
+            <div>
+              <h3>Higher secondary / Class 12</h3>
+              <p><span class="ph">[School or junior college]</span>, <span class="ph">[Board]</span></p>
+              <p class="muted">Stream: <span class="ph">[BiPC / PCM / other]</span>. Score: <span class="ph">[optional]</span></p>
+            </div>
+          </article>
+          <article class="card edu reveal">
+            <p class="when"><span class="ph">[Passing year]</span></p>
+            <div>
+              <h3>Secondary school / Class 10</h3>
+              <p><span class="ph">[School name]</span>, <span class="ph">[Board]</span></p>
+              <p class="muted">Score: <span class="ph">[optional]</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. ACADEMIC JOURNEY ===================== -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <h2 class="reveal">Academic journey</h2>
+        <p class="intro reveal">Eight semesters, one step at a time. Choose a year to see its semesters.</p>
+        <div class="tabs reveal" role="tablist" aria-label="Year of study">
+          <button role="tab" id="tab1" aria-controls="year1" aria-selected="true">Year 1</button>
+          <button role="tab" id="tab2" aria-controls="year2" aria-selected="false" tabindex="-1">Year 2</button>
+          <button role="tab" id="tab3" aria-controls="year3" aria-selected="false" tabindex="-1">Year 3</button>
+          <button role="tab" id="tab4" aria-controls="year4" aria-selected="false" tabindex="-1">Year 4</button>
+        </div>
+
+        <div class="year-panel" role="tabpanel" id="year1" aria-labelledby="tab1">
+          <article class="card semester current">
+            <h3>Semester I <span class="tag">Current</span></h3>
+            <ul>
+              <li>General Pharmacy</li>
+              <li>Human Anatomy, Physiology and Pathophysiology I</li>
+              <li>Pharmaceutical Inorganic and Analytical Chemistry</li>
+              <li>Introduction to Pharmacognosy</li>
+              <li>Health Care, Psychology and Communication Skills</li>
+              <li>Basics of Python Programming for Pharmaceutical Sciences</li>
+            </ul>
+            <p class="muted">Based on the revised PCI syllabus (2026–27). Edit to match your college.</p>
+          </article>
+          <article class="card semester">
+            <h3>Semester II <span class="tag soft">Upcoming</span></h3>
+            <p class="ph">[Add subjects from your college syllabus]</p>
+          </article>
+        </div>
+        <div class="year-panel" role="tabpanel" id="year2" aria-labelledby="tab2">
+          <article class="card semester"><h3>Semester III <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects and goals]</p></article>
+          <article class="card semester"><h3>Semester IV <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects and goals]</p></article>
+        </div>
+        <div class="year-panel" role="tabpanel" id="year3" aria-labelledby="tab3">
+          <article class="card semester"><h3>Semester V <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects and goals]</p></article>
+          <article class="card semester"><h3>Semester VI <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects and goals]</p></article>
+        </div>
+        <div class="year-panel" role="tabpanel" id="year4" aria-labelledby="tab4">
+          <article class="card semester"><h3>Semester VII <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects, training and goals]</p></article>
+          <article class="card semester"><h3>Semester VIII <span class="tag soft">Upcoming</span></h3><p class="ph">[Subjects, project and goals]</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2 class="reveal">Pharmaceutical projects</h2>
+        <p class="intro reveal">These are ideas I can take up, not completed work. Each one will be updated when I actually do it.</p>
+        <div class="filters reveal" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="formulation" aria-pressed="false">Pharmacy practice</button>
+          <button type="button" data-filter="natural" aria-pressed="false">Natural drugs</button>
+          <button type="button" data-filter="digital" aria-pressed="false">Digital</button>
+        </div>
+        <div class="grid three">
+          <article class="card project reveal" data-category="natural">
+            <div class="art art-leaf" aria-hidden="true"></div>
+            <span class="tag soft">Idea</span>
+            <h3>Medicinal plant record</h3>
+            <p>A small illustrated catalogue of local medicinal plants and their traditional uses.</p>
+            <button class="link-btn" type="button" data-dialog="Goal: document 10 plants with botanical name, family, part used and a cited source.|Skills: observation, referencing, pharmacognosy basics.|My progress: [not started]">View plan</button>
+          </article>
+          <article class="card project reveal" data-category="formulation">
+            <div class="art art-pill" aria-hidden="true"></div>
+            <span class="tag soft">Idea</span>
+            <h3>Safe medicine use leaflet</h3>
+            <p>A plain-language handout on reading labels, storage and expiry dates.</p>
+            <button class="link-btn" type="button" data-dialog="Goal: a one-page leaflet checked by a faculty member before anyone uses it.|Skills: health communication, reliable references.|My progress: [not started]">View plan</button>
+          </article>
+          <article class="card project reveal" data-category="digital">
+            <div class="art art-chart" aria-hidden="true"></div>
+            <span class="tag soft">Idea</span>
+            <h3>Lab readings in Python</h3>
+            <p>A script that averages titration readings and plots them as a chart.</p>
+            <button class="link-btn" type="button" data-dialog="Goal: read values from a CSV file, calculate the mean and draw a graph.|Skills: Python, Pandas, Matplotlib, error checking.|My progress: [not started]">View plan</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. LABORATORY ===================== -->
+    <section class="section" id="labs">
+      <div class="wrap">
+        <h2 class="reveal">Laboratory experiences</h2>
+        <p class="intro reveal">My practical record. Open a lab to read the entry.</p>
+        <div class="grid two">
+          <!-- Copy one <details> block to add another experiment -->
+          <details class="card lab reveal">
+            <summary><span class="flask" aria-hidden="true"></span>General Pharmacy lab</summary>
+            <dl>
+              <dt>Experiment</dt><dd class="ph">[Title]</dd>
+              <dt>Date</dt><dd class="ph">[DD/MM/YYYY]</dd>
+              <dt>What I did</dt><dd class="ph">[Short description]</dd>
+              <dt>What I learned</dt><dd class="ph">[One or two lessons]</dd>
+            </dl>
+          </details>
+          <details class="card lab reveal">
+            <summary><span class="flask" aria-hidden="true"></span>Anatomy and Physiology lab</summary>
+            <dl>
+              <dt>Experiment</dt><dd class="ph">[Title]</dd>
+              <dt>Date</dt><dd class="ph">[DD/MM/YYYY]</dd>
+              <dt>What I did</dt><dd class="ph">[Short description]</dd>
+              <dt>What I learned</dt><dd class="ph">[One or two lessons]</dd>
+            </dl>
+          </details>
+          <details class="card lab reveal">
+            <summary><span class="flask" aria-hidden="true"></span>Inorganic and Analytical Chemistry lab</summary>
+            <dl>
+              <dt>Experiment</dt><dd class="ph">[Title]</dd>
+              <dt>Date</dt><dd class="ph">[DD/MM/YYYY]</dd>
+              <dt>What I did</dt><dd class="ph">[Short description]</dd>
+              <dt>What I learned</dt><dd class="ph">[One or two lessons]</dd>
+            </dl>
+          </details>
+          <details class="card lab reveal">
+            <summary><span class="flask" aria-hidden="true"></span>Pharmacognosy lab</summary>
+            <dl>
+              <dt>Experiment</dt><dd class="ph">[Title]</dd>
+              <dt>Date</dt><dd class="ph">[DD/MM/YYYY]</dd>
+              <dt>What I did</dt><dd class="ph">[Short description]</dd>
+              <dt>What I learned</dt><dd class="ph">[One or two lessons]</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. SKILLS ===================== -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="reveal">Skills and knowledge</h2>
+        <!-- data-level: 1 = Learning, 2 = Practising, 3 = Confident -->
+        <p class="intro reveal">An honest self-check: learning, practising or confident. I update it as I improve.</p>
+        <div class="grid three">
+          <article class="card reveal">
+            <h3>Pharmaceutical knowledge</h3>
+            <ul class="skill-list">
+              <li data-level="1">Dosage forms</li>
+              <li data-level="1">Pharmaceutical calculations</li>
+              <li data-level="1">Human anatomy and physiology</li>
+              <li data-level="1">Medicinal plants</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Laboratory skills</h3>
+            <ul class="skill-list">
+              <li data-level="1">Lab safety practices</li>
+              <li data-level="1">Weighing and measuring</li>
+              <li data-level="1">Titration</li>
+              <li data-level="1">Record writing</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Professional and digital</h3>
+            <ul class="skill-list">
+              <li data-level="1">Communication</li>
+              <li data-level="1">Teamwork</li>
+              <li data-level="1">Python basics</li>
+              <li data-level="1">Documents and spreadsheets</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. CERTIFICATIONS ===================== -->
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <h2 class="reveal">Certifications and achievements</h2>
+        <p class="intro reveal">Only verified items go here. The spaces below are waiting for real ones.</p>
+        <div class="grid three">
+          <article class="card slot reveal">
+            <span class="seal" aria-hidden="true"></span>
+            <h3 class="ph">[Certificate title]</h3>
+            <p class="ph">[Issuing organisation, month and year]</p>
+          </article>
+          <article class="card slot reveal">
+            <span class="seal" aria-hidden="true"></span>
+            <h3 class="ph">[Workshop or seminar]</h3>
+            <p class="ph">[Organiser, date and your role]</p>
+          </article>
+          <article class="card slot reveal">
+            <span class="seal" aria-hidden="true"></span>
+            <h3 class="ph">[Achievement or activity]</h3>
+            <p class="ph">[What happened and when]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. RESEARCH ===================== -->
+    <section class="section" id="research">
+      <div class="wrap">
+        <h2 class="reveal">Research interests</h2>
+        <p class="intro reveal">Areas I'm curious about. I haven't published research. Keep only the topics that truly interest you.</p>
+        <div class="grid four">
+          <article class="card interest reveal"><h3>Drug delivery</h3><p>How a dosage form controls where and when a drug is released.</p></article>
+          <article class="card interest reveal"><h3>Natural products</h3><p>Useful compounds from plants and how their quality is checked.</p></article>
+          <article class="card interest reveal"><h3>Medicine safety</h3><p>How side effects are noticed, reported and studied.</p></article>
+          <article class="card interest reveal"><h3>Computing in pharmacy</h3><p>Using data and programming to support drug science.</p></article>
+        </div>
+        <div class="career reveal">
+          <h3>Career paths I'm exploring</h3>
+          <ul class="chips">
+            <li>Hospital pharmacy</li><li>Community pharmacy</li><li>Quality control and assurance</li>
+            <li>Regulatory affairs</li><li>Pharmacovigilance</li><li>Higher studies (M.Pharm)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. RESUME ===================== -->
+    <section class="section" id="resume">
+      <div class="wrap">
+        <h2 class="reveal">Resume</h2>
+        <div class="btn-row reveal">
+          <button class="btn primary" type="button" id="printResume">Print or save as PDF</button>
+          <a class="btn ghost" id="resumeDownload" href="#resume" hidden download>Download resume</a>
+        </div>
+        <article class="sheet reveal" id="resumeSheet">
+          <header>
+            <h3 data-name>Your Name</h3>
+            <p>B.Pharm student (first year)</p>
+            <p><span class="ph" data-email>[your email]</span> | <span class="ph">[phone]</span> | <span class="ph">[city]</span></p>
+          </header>
+          <h4>Objective</h4>
+          <p>First-year pharmacy student looking to learn through <span class="ph">[internships, training or volunteering]</span> in <span class="ph">[area of interest]</span>.</p>
+          <h4>Education</h4>
+          <ul>
+            <li>B.Pharm, <span class="ph">[College, University]</span> (<span class="ph">[years]</span>)</li>
+            <li>Class 12, <span class="ph">[School, Board]</span> (<span class="ph">[year]</span>)</li>
+            <li>Class 10, <span class="ph">[School, Board]</span> (<span class="ph">[year]</span>)</li>
+          </ul>
+          <h4>Current coursework</h4>
+          <p>General Pharmacy; Human Anatomy, Physiology and Pathophysiology I; Pharmaceutical Inorganic and Analytical Chemistry; Introduction to Pharmacognosy; Health Care, Psychology and Communication Skills; Python for Pharmaceutical Sciences.</p>
+          <h4>Skills being developed</h4>
+          <p>Laboratory safety, pharmaceutical calculations, record writing, communication, Python basics.</p>
+          <h4>Certifications and activities</h4>
+          <p class="ph">[Add verified items only]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 11. CONTACT ===================== -->
+    <section class="section" id="contact">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <h2>Contact</h2>
+          <p>Have a learning opportunity, a question or some advice for a new pharmacy student? I'd like to hear from you.</p>
+          <ul class="contact-links">
+            <li><a href="#contact" data-link="email">Email</a></li>
+            <li><a href="#contact" data-link="linkedin">LinkedIn</a></li>
+            <li><a href="#contact" data-link="github">GitHub</a></li>
+          </ul>
+        </div>
+        <form class="card form reveal" id="contactForm" novalidate>
+          <label for="cName">Your name</label>
+          <input id="cName" name="name" autocomplete="name" required>
+          <label for="cEmail">Your email</label>
+          <input id="cEmail" name="email" type="email" autocomplete="email" required>
+          <label for="cMsg">Message</label>
+          <textarea id="cMsg" name="message" rows="5" required></textarea>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Open in email app</button>
+            <button class="btn ghost" type="button" id="copyMsg">Copy message</button>
+          </div>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> <span data-name>Your Name</span>. Pharmafolio.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="projectDialog" aria-labelledby="dialogTitle">
+    <h3 id="dialogTitle"></h3>
+    <ul id="dialogBody"></ul>
+    <button class="btn primary" type="button" id="dialogClose">Close</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
